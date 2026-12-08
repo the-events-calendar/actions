@@ -1,94 +1,4 @@
 group:
-  # Active Plugin Repositories
-  - files:
-      # Base Files
-      - source: templates/.browserslistrc
-        dest: .browserslistrc
-      - source: templates/.editorconfig
-        dest: .editorconfig
-      - source: templates/license.txt
-        dest: license.txt
-      - source: templates/.eslintignore
-        dest: .eslintignore
-      - source: templates/.stylelintrc.json
-        dest: .stylelintrc.json
-      - source: templates/.gitattributes
-        dest: .gitattributes
-
-      # GitHub Folder
-      - source: templates/pull_request_template.md
-        dest: .github/pull_request_template.md
-
-      # Agent guidance. AGENTS.md is the file; CLAUDE.md is a symlink to it in
-      # every target repo, seeded once by hand and never synced: the sync action
-      # cannot copy a symlink over an identical one (fs-extra rejects it), so
-      # listing templates/CLAUDE.md here fails every run after the first.
-      - source: templates/AGENTS.md
-        dest: AGENTS.md
-
-      # Changelog Folder
-      - source: templates/changelog/.gitkeep
-        dest: changelog/.gitkeep
-
-      # Binary Folder
-      - source: templates/bin/check-changelog.sh
-        dest: bin/check-changelog.sh
-      - source: templates/bin/process-changelog.sh
-        dest: bin/process-changelog.sh
-      - source: templates/bin/tec-changelog-versioning.js
-        dest: bin/tec-changelog-versioning.js
-      - source: templates/bin/check-tested-up-to.php
-        dest: bin/check-tested-up-to.php
-
-      # GitHub Workflows
-      - source: templates/workflows/release-process-changelog.yml
-        dest: .github/workflows/release-process-changelog.yml
-      - source: templates/workflows/release-prepare-branch.yml
-        dest: .github/workflows/release-prepare-branch.yml
-      - source: templates/workflows/release-sync-translations.yml
-        dest: .github/workflows/release-sync-translations.yml
-      - source: templates/workflows/release-merge-forward.yml
-        dest: .github/workflows/release-merge-forward.yml
-      - source: templates/workflows/release-replace-tbd-entries.yml
-        dest: .github/workflows/release-replace-tbd-entries.yml
-      - source: templates/workflows/release-prep.yml
-        dest: .github/workflows/release-prep.yml
-      - source: templates/workflows/release.yml
-        dest: .github/workflows/release.yml
-      - source: templates/workflows/link-project.yml
-        dest: .github/workflows/link-project.yml
-      - source: templates/workflows/phpcs.yml
-        dest: .github/workflows/phpcs.yml
-      - source: templates/workflows/changelogger.yml
-        dest: .github/workflows/changelogger.yml
-      - source: templates/workflows/release-update-wp-version.yml
-        dest: .github/workflows/release-update-wp-version.yml
-      - source: templates/workflows/check-tested-up-to.yml
-        dest: .github/workflows/check-tested-up-to.yml
-    repos: |
-      the-events-calendar/tribe-common@main
-      the-events-calendar/the-events-calendar@main
-      the-events-calendar/events-pro@main
-      the-events-calendar/events-eventbrite@main
-      the-events-calendar/events-community@main
-      the-events-calendar/events-filterbar@main
-      the-events-calendar/event-tickets@main
-      the-events-calendar/event-tickets-plus@main
-
-  # Node version. events-pro pins its own in .nvmrc (it builds on Node 22, see
-  # its package.json engines), so it is left out of this one file.
-  - files:
-      - source: templates/.nvmrc
-        dest: .nvmrc
-    repos: |
-      the-events-calendar/tribe-common@main
-      the-events-calendar/the-events-calendar@main
-      the-events-calendar/events-eventbrite@main
-      the-events-calendar/events-community@main
-      the-events-calendar/events-filterbar@main
-      the-events-calendar/event-tickets@main
-      the-events-calendar/event-tickets-plus@main
-
   # Promoter
   - files:
       - source: templates/pull_request_template.md
@@ -106,11 +16,8 @@ group:
     repos: |
       the-events-calendar/promoter@server/production
 
-  # Every active product, whatever its stack.
-  # This group carries only what a plugin, a library and a service all need
-  # regardless of stack: the plan check, and the actionlint config that declares
-  # our Blacksmith runner labels for the workflows above. The groups above stay
-  # the place for plugin and Promoter specific files.
+  # Stack-neutral files for the remaining products and services.
+  # The plan check and actionlint config declare our Blacksmith runner labels.
   #
   # actionlint is synced from .github/ rather than templates/ because this repo
   # needs the same file at the same path for its own workflows; a templates/ copy
@@ -121,15 +28,6 @@ group:
       - source: .github/actionlint.yaml
         dest: .github/actionlint.yaml
     repos: |
-      the-events-calendar/tribe-common@main
-      the-events-calendar/the-events-calendar@main
-      the-events-calendar/events-pro@main
-      the-events-calendar/events-eventbrite@main
-      the-events-calendar/events-community@main
-      the-events-calendar/events-filterbar@main
-      the-events-calendar/event-tickets@main
-      the-events-calendar/event-tickets-plus@main
-      the-events-calendar/advanced-post-manager@main
       the-events-calendar/event-tickets-plus-app@master
       the-events-calendar/event-tickets-seating-service@main
       the-events-calendar/event-tickets-seating-service-auth@main
