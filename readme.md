@@ -18,16 +18,14 @@ So any files that need to be identical across different repositories can be sync
 > If you are using this action, please make sure to include `@tec-bot` user as a collaborator with write permissions in the repository you want to sync the files to.
 ### Sync groups
 
-The groups in `.github/sync.yml` exist because our repositories are not all the
-same kind of thing. A WordPress plugin, a shared library and a Laravel service
-have genuinely different needs, and syncing a plugin's release machinery into a
-service would only give its developers instructions that do not apply.
+The groups in `.github/sync.yml` keep Promoter's pull request and changelog
+files separate from the plan check and actionlint config shared by the seven
+remaining targets. Plugin mirrors no longer receive files from this sync.
 
 | Group | Goes to | Holds |
 |---|---|---|
-| Active Plugin Repositories | the 8 plugin repos and `tribe-common` | base config, the PR template, `AGENTS.md` (each repo keeps a `CLAUDE.md` symlink to it, seeded by hand and not synced), changelog tooling, release workflows |
-| Promoter | `promoter` | the PR template, project linking and the changelog entry check |
-| Stack neutral | every active product, 16 repos | the OpenSpec plan check and the actionlint config declaring our Blacksmith runner labels |
+| Promoter | `the-events-calendar/promoter@server/production` | the PR template, project linking and the changelog entry check |
+| Stack neutral | `the-events-calendar/event-tickets-plus-app@master`, `the-events-calendar/event-tickets-seating-service@main`, `the-events-calendar/event-tickets-seating-service-auth@main`, `the-events-calendar/promoter-auth-connector@main`, `the-events-calendar/promoter@server/production`, `the-events-calendar/whodat@server/production`, `the-events-calendar/event-aggregator-site@server/production` | the OpenSpec plan check and the actionlint config declaring our Blacksmith runner labels |
 
 ## Release prep
 
@@ -195,9 +193,10 @@ installation failures also fail the job.
 
 Changing the action default does not override existing callers that explicitly
 select `warn`. After publishing the shared change, the workflow template must land
-in each of the 16 repositories through the existing sync process. To prevent merges
-with a failing check, the repository's merge rules must require **OpenSpec Plan**.
-Editing the generated product workflows directly will be overwritten by sync.
+in the seven targets still listed in `.github/sync.yml` through the existing sync
+process. To prevent merges with a failing check, each target repository's merge
+rules must require **OpenSpec Plan**. Direct edits to those synced workflows will
+be overwritten by sync.
 
 The check needs `GHA_BOT_TOKEN_MANAGER` to have read access to the `plans`
 repository, which is internal.

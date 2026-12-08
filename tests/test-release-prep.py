@@ -100,13 +100,5 @@ class ReleasePrepTests(unittest.TestCase):
         self.assertIn("-I'Project-Id-Version:'", workflow)
         self.assertIn("-I'X-Generator:'", workflow)
 
-    def test_plugin_repos_receive_the_workflow(self):
-        """common and every plugin are prepared the same way."""
-        sync = (ROOT / ".github/sync.yml").read_text()
-        plugins_group = sync.split("  # Active Plugin Repositories\n", 1)[1].split("  # Promoter\n", 1)[0]
-        self.assertIn("dest: .github/workflows/release-prep.yml", plugins_group)
-        self.assertIn("the-events-calendar/tribe-common@main", plugins_group)
-
-
 if __name__ == "__main__":
     unittest.main(verbosity=2)
