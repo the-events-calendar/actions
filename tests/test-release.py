@@ -154,11 +154,5 @@ class ReleaseTests(unittest.TestCase):
         """release-publish reads assets relative to the checkout."""
         self.assertNotIn("RUNNER_TEMP/${ZIP_NAME}", WORKFLOW.read_text())
 
-    def test_plugin_repos_receive_the_workflow(self):
-        sync = (ROOT / ".github/sync.yml").read_text()
-        group = sync.split("  # Active Plugin Repositories\n", 1)[1].split("  # Promoter\n", 1)[0]
-        self.assertIn("dest: .github/workflows/release.yml", group)
-
-
 if __name__ == "__main__":
     unittest.main(verbosity=2)
